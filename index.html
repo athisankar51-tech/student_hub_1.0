@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Hub — Teacher Login</title>
+  <meta name="description" content="Student Hub — Premium Teacher Classroom Management Platform">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <div class="login-page">
+    <!-- Left Brand Panel -->
+    <div class="login-brand">
+      <div class="login-brand-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">STUDENT HUB</div>
+          <div class="brand-tagline">Your Classroom. Your Students. All in One Place.</div>
+        </div>
+      </div>
+
+      <div class="login-brand-features">
+        <div class="login-feature">
+          <div class="login-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="login-feature-text">
+            <h4>Class & Student Management</h4>
+            <p>Create classes, add students, manage subjects and examinations all in one place.</p>
+          </div>
+        </div>
+        <div class="login-feature">
+          <div class="login-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div class="login-feature-text">
+            <h4>Smart Analytics & Charts</h4>
+            <p>Interactive charts powered by Chart.js with real-time performance tracking.</p>
+          </div>
+        </div>
+        <div class="login-feature">
+          <div class="login-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="login-feature-text">
+            <h4>Attendance Tracking</h4>
+            <p>Track daily attendance with Present, Absent, Late and Excused statuses.</p>
+          </div>
+        </div>
+        <div class="login-feature">
+          <div class="login-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div class="login-feature-text">
+            <h4>Professional Reports</h4>
+            <p>Generate and print detailed academic reports with one click.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="login-form-panel">
+      <div class="login-form-logo">
+        <div class="logo-mini">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <span>STUDENT HUB</span>
+      </div>
+
+      <h1 class="login-welcome-title">Welcome Back 👋</h1>
+      <p class="login-welcome-sub">Sign in to your teacher portal</p>
+
+      <div class="login-demo-box">
+        <strong>🎯 Demo Credentials</strong>
+        Email: <code>teacher@studenthub.com</code><br>
+        Password: <code>teacher123</code><br>
+        <span style="color:#8898aa;margin-top:4px;display:block">Or use: <code>demo</code> / <code>demo123</code></span>
+      </div>
+
+      <div id="login-error" class="login-error">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="login-error-msg">Invalid credentials</span>
+      </div>
+
+      <form class="login-form" onsubmit="handleLogin(event)" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email or Username</label>
+          <input type="text" id="login-email" class="form-control" placeholder="teacher@studenthub.com" autocomplete="username" required>
+          <div id="email-err" class="form-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" onclick="togglePw()" id="pw-toggle-btn">
+              <svg id="pw-eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div id="pw-err" class="form-error"></div>
+        </div>
+
+        <div class="login-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="remember-me">
+            Remember me
+          </label>
+        </div>
+
+        <button type="submit" class="btn-login" id="login-btn">
+          <span class="btn-label">Sign In</span>
+          <div class="spinner"></div>
+        </button>
+      </form>
+
+      <p style="margin-top:28px;font-size:.8rem;color:var(--text-muted);text-align:center;line-height:1.5">
+        🔒 This is a demo authentication system using localStorage.<br>
+        No real server or secure backend is used.
+      </p>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (Auth.isLoggedIn()) window.location.href = 'teacher.html';
+
+    // Pre-fill remembered username
+    const saved = Auth.getSavedUsername();
+    if (saved) { document.getElementById('login-email').value = saved; document.getElementById('remember-me').checked = true; }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email    = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const remember = document.getElementById('remember-me').checked;
+      const errDiv   = document.getElementById('login-error');
+      const btn      = document.getElementById('login-btn');
+
+      // Clear errors
+      document.getElementById('email-err').classList.remove('show');
+      document.getElementById('pw-err').classList.remove('show');
+      errDiv.classList.remove('show');
+
+      if (!email)    { document.getElementById('email-err').textContent = 'Email is required'; document.getElementById('email-err').classList.add('show'); return; }
+      if (!password) { document.getElementById('pw-err').textContent = 'Password is required'; document.getElementById('pw-err').classList.add('show'); return; }
+
+      btn.classList.add('loading');
+      setTimeout(() => {
+        const result = Auth.login(email, password, remember);
+        if (result.ok) {
+          window.location.href = 'teacher.html';
+        } else {
+          btn.classList.remove('loading');
+          document.getElementById('login-error-msg').textContent = result.error;
+          errDiv.classList.add('show');
+          document.getElementById('login-password').value = '';
+        }
+      }, 600);
+    }
+
+    function togglePw() {
+      const input = document.getElementById('login-password');
+      const icon  = document.getElementById('pw-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+      } else {
+        input.type = 'password';
+        icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+      }
+    }
+
+    // Allow Enter key
+    document.addEventListener('keydown', e => { if (e.key === 'Enter') document.querySelector('.login-form')?.requestSubmit(); });
+  </script>
+</body>
+</html>
